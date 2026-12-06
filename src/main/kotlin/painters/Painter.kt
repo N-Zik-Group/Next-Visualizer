@@ -196,104 +196,22 @@ abstract class Painter {
         return fft.map { it * it / param }.toDoubleArray()
     }
 
-    /**
-     * A helper to Rotate the canvas; use the `Rotate` painter instead if you want to
-     * rotate the entire painter(s).
-     *
-     * @param rot Rotation in degree
-     * @param xR Rotation point X, 1f = `canvas.width` (`yR`: point Y, 1f = `canvas.height`)
-     * @param d Drawing operation here
-     */
-    fun rotateHelper(canvas: Canvas, rot: Float, xR: Float, yR: Float, d: () -> Unit) {
-        canvas.save()
-        canvas.rotate(rot, canvas.width * xR, canvas.height * yR)
-        d()
-        canvas.restore()
-    }
+    /** Rotate around a pivot expressed as fractions of the canvas width and height. */
+    fun rotateHelper(canvas: Canvas, rot: Float, xR: Float, yR: Float, d: () -> Unit) =
+        PainterCanvasTransforms.rotateHelper(canvas, rot, xR, yR, d)
 
-    /**
-     * A helper to Translate the canvas and to provide Side functionality.
-     *
-     * @param side `a` `b` `ab` generally means Up(or Out), Down(or In), Both
-     * @param xR Rotation point X, 1f = `canvas.width` (`yR`: point Y, 1f = `canvas.height`)
-     * @param d Drawing operation for side a here
-     */
-    fun drawHelper(canvas: Canvas, side: String, xR: Float, yR: Float, d: () -> Unit) {
-        canvas.save()
-        when (side) {
-            "a" -> {
-                canvas.translate(canvas.width * xR, canvas.height * yR)
-                d()
-            }
-            "b" -> {
-                canvas.scale(1f, -1f, canvas.width / 2f, canvas.height / 2f)
-                canvas.translate(canvas.width * xR, canvas.height * yR)
-                d()
-            }
-            "ab" -> {
-                canvas.translate(canvas.width * xR, canvas.height * yR)
-                d()
-                canvas.scale(1f, -1f)
-                d()
-            }
-        }
-        canvas.restore()
-    }
+    /** Draw side a, mirrored side b, or both sides using the same operation. */
+    fun drawHelper(canvas: Canvas, side: String, xR: Float, yR: Float, d: () -> Unit) =
+        PainterCanvasTransforms.drawHelper(canvas, side, xR, yR, d)
 
-    /**
-     * A helper to Translate the canvas and to provide Side functionality.
-     *
-     * @param side `a` `b` `ab` generally means Up(or Out), Down(or In), Both
-     * @param xR Rotation point X, 1f = `canvas.width` (`yR`: point Y, 1f = `canvas.height`)
-     * @param d Drawing operation for side a here; `dab` is the one for side ab
-     */
-    fun drawHelper(canvas: Canvas, side: String, xR: Float, yR: Float, d: () -> Unit, dab: () -> Unit) {
-        canvas.save()
-        when (side) {
-            "a" -> {
-                canvas.translate(canvas.width * xR, canvas.height * yR)
-                d()
-            }
-            "b" -> {
-                canvas.scale(1f, -1f, canvas.width / 2f, canvas.height / 2f)
-                canvas.translate(canvas.width * xR, canvas.height * yR)
-                d()
-            }
-            "ab" -> {
-                canvas.translate(canvas.width * xR, canvas.height * yR)
-                dab()
-            }
-        }
-        canvas.restore()
-    }
+    /** Draw sides a and b with one operation or use a separate operation for both. */
+    fun drawHelper(canvas: Canvas, side: String, xR: Float, yR: Float, d: () -> Unit, dab: () -> Unit) =
+        PainterCanvasTransforms.drawHelper(canvas, side, xR, yR, d, dab)
 
-    /**
-     * A helper to Translate the canvas and to provide Side functionality.
-     *
-     * @param side `a` `b` `ab` generally means Up(or Out), Down(or In), Both
-     * @param xR Rotation point X, 1f = `canvas.width` (`yR`: point Y, 1f = `canvas.height`)
-     * @param da op for side a; `db` for side b; `dab` for side ab
-     */
+    /** Draw each side with its own operation after translating the canvas. */
     fun drawHelper(
         canvas: Canvas, side: String, xR: Float, yR: Float, da: () -> Unit, db: () -> Unit, dab: () -> Unit
-    ) {
-        canvas.save()
-        when (side) {
-            "a" -> {
-                canvas.translate(canvas.width * xR, canvas.height * yR)
-                da()
-            }
-            "b" -> {
-                canvas.translate(canvas.width * xR, canvas.height * yR)
-                db()
-            }
-            "ab" -> {
-                canvas.translate(canvas.width * xR, canvas.height * yR)
-                dab()
-            }
-        }
-        canvas.restore()
-    }
+    ) = PainterCanvasTransforms.drawHelper(canvas, side, xR, yR, da, db, dab)
 
     /**
      * A model with gravity. Useful to smooth raw Fft values.

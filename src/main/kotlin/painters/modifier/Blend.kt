@@ -4,7 +4,6 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
-import android.os.Build
 import painters.Painter
 import utils.VisualizerHelper
 
@@ -17,12 +16,7 @@ class Blend(val src: Painter, val dst: Painter) : Painter() {
     }
 
     override fun draw(canvas: Canvas, helper: VisualizerHelper) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            canvas.saveLayer(0f, 0f, canvas.width.toFloat(), canvas.height.toFloat(), paint)
-        } else {
-            @Suppress("DEPRECATION")
-            canvas.saveLayer(0f, 0f, canvas.width.toFloat(), canvas.height.toFloat(), paint, Canvas.ALL_SAVE_FLAG)
-        }
+        canvas.saveLayer(0f, 0f, canvas.width.toFloat(), canvas.height.toFloat(), paint)
         dst.apply { paint.xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_IN) }
         src.draw(canvas, helper)
         dst.draw(canvas, helper)

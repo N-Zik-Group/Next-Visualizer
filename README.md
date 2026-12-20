@@ -52,15 +52,36 @@ Join the N-Zik Discord:
 
 # 📜 Integration
 
-This library is designed to be added as a submodule in Android projects.
+N-Zik includes this library as `:nextvisualizer`. When adding it to a different Android app, register the checkout in the host's `settings.gradle.kts`. Adjust the directory if your checkout lives elsewhere.
 
-```groovy
-// settings.gradle.kts
+```kotlin
 include(":nextvisualizer")
-
-// build.gradle.kts (app)
-implementation(projects.nextvisualizer)
+project(":nextvisualizer").projectDir = file("modules/nextvisualizer")
 ```
+
+In the app's `build.gradle.kts`, add the project dependency.
+
+```kotlin
+dependencies {
+    implementation(project(":nextvisualizer"))
+}
+```
+
+The host build supplies plugin versions and the `libs` catalog. Compare its aliases with [the library catalog](gradle/libs.versions.toml) and [module build file](build.gradle.kts) before syncing. The library targets Java 21, compiles against Android SDK 37 and supports API 24 or later.
+
+## Verify the integration
+
+Run the first command from the standalone library checkout or the second from the N-Zik root. On Windows, replace `./gradlew` with `gradlew.bat`.
+
+```sh
+# Standalone
+./gradlew assembleDebug
+
+# N-Zik
+./gradlew :nextvisualizer:assembleDebug
+```
+
+The build should produce a debug AAR under `build/outputs/aar/`. To check rendering, connect [VisualizerView](src/main/kotlin/views/VisualizerView.kt) to a helper and painter with `setup` in the host app. Play a local test tone, switch presets, then leave and reopen the screen. Confirm that the drawing responds to audio again.
 
 # 📁 Structure
 

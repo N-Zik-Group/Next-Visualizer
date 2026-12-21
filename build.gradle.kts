@@ -4,7 +4,7 @@ plugins {
 }
 
 configure<com.android.build.api.dsl.LibraryExtension> {
-    namespace = "nextvisualizer"
+    namespace = "app.n_zik.android.nextvisualizer"
     compileSdk = 37
 
     defaultConfig {

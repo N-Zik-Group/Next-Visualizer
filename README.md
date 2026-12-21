@@ -52,6 +52,8 @@ Join the N-Zik Discord:
 
 # 📜 Integration
 
+Update existing imports to use the `app.n_zik.android.nextvisualizer` namespace.
+
 N-Zik includes this library as `:nextvisualizer`. When adding it to a different Android app, register the checkout in the host's `settings.gradle.kts`. Adjust the directory if your checkout lives elsewhere.
 
 ```kotlin
@@ -81,12 +83,12 @@ Run the first command from the standalone library checkout or the second from th
 ./gradlew :nextvisualizer:assembleDebug
 ```
 
-The build should produce a debug AAR under `build/outputs/aar/`. To check rendering, connect [VisualizerView](src/main/kotlin/views/VisualizerView.kt) to a helper and painter with `setup` in the host app. Play a local test tone, switch presets, then leave and reopen the screen. Confirm that the drawing responds to audio again.
+The build should produce a debug AAR under `build/outputs/aar/`. To check rendering, connect [VisualizerView](src/main/kotlin/app/n_zik/android/nextvisualizer/views/VisualizerView.kt) to a helper and painter with `setup` in the host app. Play a local test tone, switch presets, then leave and reopen the screen. Confirm that the drawing responds to audio again.
 
 # 📁 Structure
 
-The source files are placed directly under `src/main/kotlin/` grouped by their feature
-(`painters`, `utils`, `enums`, `views`).
+The source files are placed under `src/main/kotlin/app/n_zik/android/nextvisualizer/` grouped by their feature
+(`audio`, `options`, `painters`, `presets`, `render`, `views`). Import the helper and snapshot from `audio` and image, text and background painters from `painters.layers`.
 
 # ⚙️ Requirements
 

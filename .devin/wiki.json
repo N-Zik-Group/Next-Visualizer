@@ -3,10 +3,11 @@
     "NextVisualizer is an Android audio visualizer library (Kotlin) extracted from the N-Zik project.",
     "Used as a Gradle module (':nextvisualizer') in N-Zik (see N-Zik-Group/N-Zik settings.gradle.kts).",
     "Fork of the Next Visualizer implementation originally created by jeffshee (NextGenVisualizer).",
-    "Source is grouped by feature directly under src/main/kotlin/: 'painters/' (fft, waveform, modifier, misc), 'utils/' (VisualizerHelper, FrameManager, Preset), 'views/' (VisualizerView) and 'enums/'.",
+    "Locate sources under src/main/kotlin/app/n_zik/android/nextvisualizer/. Cover audio, render, presets, options, views and painters by responsibility.",
     "Rendering happens on a canvas: VisualizerView drives the frame loop, painters draw FFT/waveform effects, modifiers transform the output.",
-    "Dependencies: Android SDK 35+, Apache Commons Math3 (FFT), Timber (logging).",
-    "Tone: technical library documentation; explain painter/modifier concepts with concrete usage examples."
+    "Read build.gradle.kts for the minimum SDK, compile SDK, JVM target, Commons Math and Timber.",
+    "Tone: technical library documentation; explain painter/modifier concepts with concrete usage examples.",
+    "Anchor each technical page in the current entry points. Trace one normal path and one failure or fallback where applicable. Cite exact source and test files. Mark disabled features clearly and avoid claiming that a test or device check has run."
   ],
   "pages": [
     {
@@ -53,11 +54,11 @@
       ]
     },
     {
-      "title": "Miscellaneous Painters",
+      "title": "Drawing layers",
       "parent": "Architecture",
       "page_notes": [
         {
-          "content": "Background, Gradient, SimpleText and Icon rendering under painters/misc."
+          "content": "Explain the Background, Gradient, SimpleText and Icon layers in painters/layers. Show how order affects composition."
         }
       ]
     },
@@ -66,7 +67,19 @@
       "parent": "Architecture",
       "page_notes": [
         {
-          "content": "How FFT and waveform captures are read (snapshot seam) and consumed by the painters via VisualizerHelper."
+          "content": "Trace audio/VisualizerHelper.kt, VisualizerSnapshot, snapshotProvider, fallback capture and releaseShared. Explain the responsibilities of the host when playback changes."
+        },
+        {
+          "content": "Trace captureNow, snapshotProvider and releaseShared. Explain the fallback warning and thread ownership from the implementation."
+        }
+      ]
+    },
+    {
+      "title": "Frame timing and transforms",
+      "parent": "Architecture",
+      "page_notes": [
+        {
+          "content": "Trace views/VisualizerView.kt through render/FrameManager.kt, Painter.kt and painters/transforms/PainterCanvasTransforms.kt. Describe frame timing and canvas transformations."
         }
       ]
     },
@@ -87,10 +100,19 @@
       ]
     },
     {
+      "title": "Validation",
+      "parent": "Integration",
+      "page_notes": [
+        {
+          "content": "Build the Debug AAR. Describe a host check using a local test tone, preset switching and leaving and reopening the view. Distinguish host tests from library tests."
+        }
+      ]
+    },
+    {
       "title": "Requirements",
       "page_notes": [
         {
-          "content": "Android SDK 35+, Apache Commons Math3, Timber (for logging)."
+          "content": "Distinguish minSdk 24 from compileSdk 37, Java and Kotlin JVM target 21, Apache Commons Math and Timber. Verify against build.gradle.kts before publishing."
         }
       ]
     }

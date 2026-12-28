@@ -51,7 +51,7 @@ class WfmAnalog(
             if (initialized) {
                 var allZero = true
                 for (i in smoothedY.indices) {
-                    smoothedY[i] *= (1f - smooth)
+                    smoothedY[i] *= 1f - smooth
                     if (smoothedY[i] > 0.5f || smoothedY[i] < -0.5f) allZero = false
                 }
                 if (allZero) return

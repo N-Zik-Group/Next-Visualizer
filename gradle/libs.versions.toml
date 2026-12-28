@@ -8,7 +8,17 @@ agp = "9.4.1"
 kotlin = "2.4.20"
 math3 = "3.6.1"
 timber = "5.0.1"
+bouncyCastle = "1.85"
 
 [libraries]
+# AGP classpath only. These constraints do not add dependencies to the APK.
+tooling-bcprov = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncyCastle" }
+tooling-bcpkix = { module = "org.bouncycastle:bcpkix-jdk18on", version.ref = "bouncyCastle" }
+tooling-bcutil = { module = "org.bouncycastle:bcutil-jdk18on", version.ref = "bouncyCastle" }
+tooling-guava = { module = "com.google.guava:guava", version = "33.7.2-jre" }
+tooling-jose4j = { module = "org.bitbucket.b_c:jose4j", version = "0.9.6" }
+tooling-jdom = { module = "org.jdom:jdom2", version = "2.0.6.1" }
+commons-lang3 = { module = "org.apache.commons:commons-lang3", version = "3.18.0" }
+
 math3 = { group = "org.apache.commons", name = "commons-math3", version.ref = "math3" }
 timber = { group = "com.jakewharton.timber", name = "timber", version.ref = "timber" }

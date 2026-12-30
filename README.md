@@ -18,6 +18,13 @@
 
 <div align="center">
   
+  <p align="center">
+    <a href="build.gradle.kts"><img src="https://raw.githubusercontent.com/N-Zik-Group/N-Zik/main/assets/stats/badges/nextvisualizer-min.svg" alt="Minimum Android version and API for this library" /></a>
+    <a href="build.gradle.kts"><img src="https://raw.githubusercontent.com/N-Zik-Group/N-Zik/main/assets/stats/badges/nextvisualizer-compile.svg" alt="Android SDK used to compile this library" /></a>
+    <a href="build.gradle.kts"><img src="https://raw.githubusercontent.com/N-Zik-Group/N-Zik/main/assets/stats/badges/nextvisualizer-max.svg" alt="Declared maximum Android API for this library" /></a>
+    <a href="build.gradle.kts"><img src="https://raw.githubusercontent.com/N-Zik-Group/N-Zik/main/assets/stats/badges/nextvisualizer-stack.svg" alt="Library development stack" /></a>
+  </p>
+
   [![License: Apache 2.0](https://img.shields.io/github/license/N-Zik-Group/Next-Visualizer?style=flat&color=blue)](https://www.apache.org/licenses/LICENSE-2.0)
   [![CodeFactor](https://img.shields.io/codefactor/grade/github/N-Zik-Group/Next-Visualizer?style=flat&label=CodeFactor)](https://www.codefactor.io/repository/github/n-zik-group/next-visualizer)
 [![GitHub Code Quality](https://github.com/N-Zik-Group/Next-Visualizer/actions/workflows/github-code-quality/codeql/badge.svg)](https://github.com/N-Zik-Group/Next-Visualizer/actions/workflows/github-code-quality/codeql)
@@ -69,7 +76,7 @@ dependencies {
 }
 ```
 
-The host build supplies plugin versions and the `libs` catalog. Compare its aliases with [the library catalog](gradle/libs.versions.toml) and [module build file](build.gradle.kts) before syncing. The library targets Java 21, compiles against Android SDK 37 and supports API 24 or later.
+The host build supplies plugin versions and the `libs` catalog. Compare its aliases with [the library catalog](gradle/libs.versions.toml) and [module build file](build.gradle.kts) before syncing. The module build file defines the Java target, compile SDK and minimum Android API.
 
 ## Verify the integration
 
@@ -92,7 +99,7 @@ The source files are placed under `src/main/kotlin/app/n_zik/android/nextvisuali
 
 # ⚙️ Requirements
 
-- Android SDK 35+
+- See the [standalone build](build.gradle.kts) for the minimum Android API and the compile SDK.
 - Apache Commons Math3
 - Timber (for logging)
 

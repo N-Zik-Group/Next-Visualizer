@@ -1,5 +1,5 @@
-name: 👾 Bug report
-description: Make a bug report to help us improve Next-Visualizer
+name: 🐛 Bug report
+description: Report a problem with an audio visualizer, painter or effect on Android.
 title: "[BUG]: "
 labels: ["bug"]
 assignees:
@@ -9,60 +9,61 @@ body:
   - type: markdown
     attributes:
       value: |
-        ****
-        ### ❗ READ BEFORE SUBMITTING ❗
+        ### 🐛 Bug report
 
-        Next-Visualizer is an Android library — in practice it is consumed by the **N-Zik** app.
-        If you found the bug through N-Zik, fill in the *Host app* field below so we can
-        reproduce it in the right context.
+        📝 [Issue guide](https://github.com/N-Zik-Group/Next-Visualizer/issues/4) · 🔎 [Search open and closed issues](https://github.com/N-Zik-Group/Next-Visualizer/issues?q=is%3Aissue) · 📋 [Browse issue views](https://github.com/N-Zik-Group/Next-Visualizer/issues/views)
 
-        For rendering glitches, a screenshot or short video of the rendered effect is gold 💛
-        ****
+        Name the painter or effect, describe its settings and include a short recording if it helps show the problem.
+
+        For general Android app issues, use the [N-Zik Mobile forms](https://github.com/N-Zik-Group/N-Zik/issues/new/choose).
+
+        > **This issue is public.** Use audio you have permission to share. Remove personal information, credentials, private paths and library details from recordings and logs.
+        > [Report security vulnerabilities privately](https://github.com/N-Zik-Group/Next-Visualizer/security/advisories/new).
 
   - type: checkboxes
     id: prerequisites
     attributes:
-      label: 📝 Before submitting
-      description: Please verify the following steps before submitting your issue. Completing these steps may fix problems!
+      label: ✅ Before you submit
+      description: Use a short, specific title and keep the labels assigned by the form.
       options:
-        - label: I have checked for already existing issues.
+        - label: I searched open and closed issues for this problem.
           required: true
-        - label: I am using the latest commit of Next-Visualizer.
+        - label: I tested the latest commit of Next-Visualizer.
           required: true
 
   - type: input
     id: version-number
     attributes:
-      label: 🏷️ Version / Commit
-      description: Please specify the version or commit of Next-Visualizer affected.
-      placeholder: "e.g. commit a1b2c3d — or 'latest main'"
+      label: 🏷️ Library version or commit
+      description: Enter the Next-Visualizer version or commit hash you tested.
+      placeholder: Version or short commit hash
     validations:
       required: true
 
   - type: input
     id: host-app
     attributes:
-      label: 📱 Host App (Optional)
-      description: Which app was the library running in when the bug occurred?
-      placeholder: "e.g. N-Zik 3.4.5 (Beta)"
+      label: 📱 Host app (optional)
+      description: Which app used the library? Include its version and build type if known.
+      placeholder: App name, version and build type
     validations:
       required: false
 
   - type: input
     id: android-version
     attributes:
-      label: 🤖 Android Version
-      description: On which Android version does the bug occur?
-      placeholder: "e.g. Android 14 (API 34)"
+      label: 🤖 Android version (optional)
+      description: Which version of Android was running on the device?
+      placeholder: Android version or API level
     validations:
       required: false
 
   - type: input
     id: painter
     attributes:
-      label: 🎨 Painter / Effect
-      description: Which painter or visualizer effect is involved?
-      placeholder: "e.g. the wave painter / the circular effect"
+      label: 🎨 Painter or effect (optional)
+      description: Which painter or effect did you use? Include any settings you changed.
+      placeholder: Painter name, preset and settings
     validations:
       required: false
 
@@ -74,40 +75,38 @@ body:
   - type: textarea
     id: description
     attributes:
-      label: 👾 Bug description
-      description: Clearly describe the bug you are experiencing (crash, wrong rendering, artifacts, performance drop…).
-      placeholder: |
-        I want to use the '...' effect but '...'
+      label: 🐛 Bug description
+      description: Describe any rendering errors, slowdowns or crashes. Include the device model.
+      placeholder: The waveform freezes after I leave the player and return.
     validations:
       required: true
 
   - type: textarea
     id: reproduction
     attributes:
-      label: 🔄 How to reproduce
-      description: Provide step-by-step instructions on how to trigger the bug.
+      label: 🔄 Steps to reproduce
+      description: List the steps, including the effect settings and what playback was doing.
       placeholder: |
-        1. Open '...'
-        2. Do '...'
-        3. Boom! Error happens
+        1. Start playback and select the wave painter.
+        2. Leave the player.
+        3. Return while the track is still playing.
     validations:
       required: true
 
   - type: textarea
     id: expected-behavior
     attributes:
-      label: ✨ Expected Behavior
-      description: What do you expect to happen instead?
-      placeholder: |
-        I expected that '...' would '...'
+      label: ✨ Expected behavior
+      description: What did you expect to happen?
+      placeholder: The waveform continues to move with the audio.
     validations:
       required: true
 
   - type: textarea
     id: media
     attributes:
-      label: 📸 Media (Optional)
-      description: Add screenshots or a short video of the rendered effect — it makes a huge difference for visual bugs.
+      label: 📸 Screenshots or recordings (optional)
+      description: Show the effect briefly with demo content and audio you have permission to share.
     validations:
       required: false
 
@@ -119,12 +118,9 @@ body:
   - type: textarea
     id: logs
     attributes:
-      label: 📜 Logcat / Timber logs (Optional)
-      description: |
-        The library logs via Timber — paste the relevant logcat output here, it often
-        pinpoints the problem directly (e.g. `adb logcat | grep -i visualizer`).
-      placeholder: |
-        Paste the logcat output here, or leave empty if nothing was logged
+      label: 📜 Logcat or Timber logs (optional)
+      description: Filter Logcat with `adb logcat | grep -i visualizer` or your IDE. Share only the lines that show the problem.
+      placeholder: Remove personal information, credentials and session details first.
     validations:
       required: false
 
